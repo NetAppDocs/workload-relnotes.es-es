@@ -1,0 +1,55 @@
+= Nuevas recomendaciones para los servicios de nombres de las máquinas virtuales de almacenamiento
+:allow-uri-read: 
+
+
+
+
+[[new-recommendations-for-storage-vm-name-services]]
+=== Nuevas recomendaciones para los servicios de nombres de las máquinas virtuales de almacenamiento
+
+Workload Factory incluye ahora las siguientes recomendaciones para los servicios de nombres de las VM de almacenamiento en el análisis de buena arquitectura:
+
+*Redundancia de servidores DNS y LDAP*: se recomienda disponer de al menos dos servidores DNS en las máquinas virtuales de almacenamiento que utilicen DNS y de al menos dos servidores LDAP en las máquinas virtuales de almacenamiento que utilicen LDAP. El fallo de un solo servidor puede bloquear la resolución de nombres, la autenticación de dominio o el acceso a NFS.
+
+
+
+[[volumes-explorer-enhancements]]
+=== Mejoras en el Explorador de volúmenes
+
+
+
+==== Nuevas columnas de la tabla del explorador de volúmenes
+
+La tabla de Volumes explorer incluye las siguientes columnas nuevas:
+
+* *Tamaño lógico utilizado*: muestra el espacio que los clientes ven como utilizado, antes de los ahorros de eficiencia del almacenamiento. Esta columna aparece de forma predeterminada.
+* *Ruta de unión*: muestra la ruta de unión de un volumen.
+
+
+
+
+==== Gestiona los puntos de montaje en Volumes explorer
+
+Ahora puedes gestionar dónde se montan los volúmenes en un espacio de nombres de la VM de almacenamiento directamente desde Volumes explorer. Selecciona *Gestionar puntos de montaje* en el menú *Avanzado* de un volumen para ver el espacio de nombres de la VM de almacenamiento como un árbol y, a continuación, montar, desmontar o cambiar el punto de montaje (ruta de unión) del volumen. Workload Factory comprueba las dependencias antes de desmontar un volumen. No puedes desmontar un volumen que tenga otros volúmenes montados debajo de él, y recibes una advertencia cuando el volumen tiene recursos compartidos SMB.
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/manage-volume-settings.html["Aprende a gestionar los puntos de montaje"]
+
+
+
+==== Rutas de unión anidadas para nuevos volúmenes
+
+Al crear un volumen, ahora puedes introducir una ruta de unión anidada, como `/test1/test2`, en la sección *Configuración avanzada*.
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/create-volume.html["Aprende a crear un volumen"] === Reglas personalizadas Las reglas personalizadas, disponibles en *Well-architected* > *Custom rules*, te permiten iniciar una regla a partir de una configuración de well-architected y recibir una notificación cuando finalice una ejecución programada.
+
+
+
+==== Personaliza una configuración bien diseñada como regla personalizada
+
+Puedes iniciar una regla personalizada a partir de una configuración well-architected para que puedas aplicar tu propio umbral o alcance mientras la práctica recomendada original sigue vigente. Workload Factory abre Custom rules con un prompt editable basado en esa configuración. La regla comienza como borrador y su descripción indica en qué configuración se basa. link:https://docs.netapp.com/us-en/workload-fsx-ontap/improve-configurations.html["Más información sobre cómo personalizar una configuración bien diseñada"]
+
+
+
+==== Recibir notificaciones sobre las ejecuciones programadas de reglas personalizadas
+
+Activa las notificaciones para una regla personalizada programada y recibe los resultados sin iniciar sesión en Workload Factory. Puedes recibir notificaciones después de cada ejecución programada o solo cuando una ejecución falle o tenga un éxito parcial. Las notificaciones se envían a través de los canales que ya configuraste. Las pruebas manuales no envían notificaciones. link:https://docs.netapp.com/us-en/workload-fsx-ontap/manage-custom-rules.html["Obtén más información sobre las notificaciones de las reglas personalizadas programadas"]
