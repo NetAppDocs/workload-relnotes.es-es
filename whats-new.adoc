@@ -15,6 +15,56 @@ Obtenga información sobre los cambios más recientes en las cargas de trabajo q
 
 
 
+[[27-november-2026]]
+== 27 noviembre 2026
+
+
+
+[[amazon-fsx-for-netapp-ontap]]
+=== Amazon FSX para ONTAP de NetApp
+
+
+
+==== Mejoras del panel Well-architected
+
+Workload Factory incluye ahora las siguientes mejoras en el panel de control well-architected.
+
+
+
+===== Nuevas recomendaciones para las cargas de trabajo de SAP HANA en el análisis well-architected
+
+Workload Factory incluye ahora las siguientes configuraciones de SAP HANA en el análisis de arquitectura recomendada para los sistemas de archivos FSx for ONTAP:
+
+* *Protección contra ransomware para SAP HANA*: recomienda deshabilitar NetApp Autonomous Ransomware Protection with AI (ARP/AI) en los volúmenes de datos y registros de SAP HANA y protegerlos con snapshots a prueba de manipulaciones de SnapCenter.
+* *Implementación en una única zona de disponibilidad*: recomienda ubicar los volúmenes de datos y de registros de SAP HANA en un sistema de archivos Single-AZ.
+* *Máquina virtual de almacenamiento dedicada a SAP HANA*: se recomienda usar una máquina virtual de almacenamiento dedicada a SAP HANA.
+* *Máquinas virtuales de almacenamiento independientes para los volúmenes de datos y de registros*: se recomienda servir los volúmenes de datos y de registros de SAP HANA desde máquinas virtuales de almacenamiento independientes.
+* *Volúmenes dedicados*: recomienda volúmenes separados para los datos, los registros y los recursos compartidos de SAP HANA.
+* *Tipo de volumen*: recomienda volúmenes FlexVol para los volúmenes de datos, log y compartidos de SAP HANA.
+* *Tamaño máximo de transferencia TCP de NFS*: se recomienda configurar el tamaño máximo de transferencia TCP de NFS en 262144 en las máquinas virtuales de almacenamiento que dan servicio a SAP HANA.
+* *Ubicación en la subred*: se recomienda implementar la instancia de EC2 que ejecuta SAP HANA en la misma subred que el sistema de archivos que alberga los volúmenes de SAP HANA.
+* *Instantáneas coherentes con la aplicación*: se recomienda proteger los volúmenes de datos de SAP HANA con el complemento de SnapCenter para SAP HANA o con instantáneas de datos de SAP HANA.
+* *Nivel de datos fríos*: recomienda la política de organización en niveles «None» para los datos, los registros y los volúmenes compartidos de SAP HANA, para que los datos activos de la base de datos permanezcan en almacenamiento de alto rendimiento.
+
+
+
+
+===== Nuevas recomendaciones para las cargas de trabajo de Kubernetes en el análisis well-architected
+
+Workload Factory incluye ahora las siguientes configuraciones de Kubernetes en el análisis de arquitectura recomendada para los sistemas de archivos FSx for ONTAP:
+
+* *Caducidad de la instantánea*: se recomienda eliminar VolumeSnapshot en Kubernetes para que Kubernetes y el almacenamiento permanezcan sincronizados.
+* *Volúmenes NAS inactivos* y *dispositivos de bloque inactivos*: recomienda archivar los datos en el nivel del grupo de capacidad o eliminar los volúmenes persistentes en Kubernetes.
+* *Usa Trident para los volúmenes persistentes de Kubernetes*: se recomienda aprovisionar los volúmenes persistentes de Kubernetes con NetApp Trident para que Kubernetes gestione todo el ciclo de vida del volumen.
+* *Modelo de aprovisionamiento de Trident*: recomienda usar el aprovisionamiento Trident NAS Economy para entornos de Kubernetes a gran escala.
+* *Recuento de volúmenes*: se recomienda reducir el número de volúmenes de un sistema de archivos antes de que alcance su límite de volúmenes, para que Kubernetes pueda crear nuevos volúmenes persistentes una vez alcanzado dicho límite.
+* *Margen de capacidad del volumen*: para los volúmenes que respaldan volúmenes persistentes de Kubernetes, se recomienda ampliar la reclamación de volumen persistente o usar una _Autogrow Policy_ de Trident en lugar de redimensionar el volumen. El umbral del 80 % no ha variado.
+
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/configuration-analysis.html["Más información sobre el análisis de arquitectura recomendada."]
+
+
+
 [[26-november-2026]]
 == 26 noviembre 2026
 
